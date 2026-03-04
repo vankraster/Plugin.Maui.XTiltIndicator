@@ -2,23 +2,81 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Plugin.Maui.XTiltIndicator.Sample.MainPage"
-             xmlns:xctrls="clr-namespace:Plugin.Maui.XTiltIndicator;assembly=Plugin.Maui.XTiltIndicator" >
+             xmlns:xctrls="clr-namespace:Plugin.Maui.XTiltIndicator;assembly=Plugin.Maui.XTiltIndicator">
 
-    <Grid BackgroundColor="Black">
-        <xctrls:XPitchIndicator
-             HorizontalOptions="Fill"
-             VerticalOptions="Fill"
-            
-             HorizontalPitch="Bars"
-             VerticalPitch="Bars"
-            />
+    <Grid>
+        <!-- Modern gradient background -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1a1a2e" Offset="0.0" />
+                <GradientStop Color="#16213e" Offset="0.5" />
+                <GradientStop Color="#0f3460" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
 
-        <!--PitchColor="Red"
-             PitchZeroColor="Lime"
-             ShowHorizontalPitchValue="False"-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
+        <!-- Header Section -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,40,20,20" Spacing="8">
+            <Label Text="XTilt Indicator"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+            <Label Text="Real-time device tilt visualization"
+                   FontSize="16"
+                   TextColor="#B0B0B0"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
 
-        <Label Text="Your content" HorizontalOptions="Center" />
+        <!-- Main Content Area with Card -->
+        <Border Grid.Row="1"
+                Margin="20"
+                Padding="0"
+                BackgroundColor="#1e1e2f"
+                StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                        Offset="0,4"
+                        Radius="15"
+                        Opacity="0.5" />
+            </Border.Shadow>
+
+            <Grid>
+                <!-- Tilt Indicator Control -->
+                <xctrls:XPitchIndicator
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    HorizontalPitch="Bars"
+                    VerticalPitch="Bars"
+                    PitchColor="#00d4ff"
+                    PitchZeroColor="#ff6b6b"
+                    ShowHorizontalPitchValue="True"/>
+            </Grid>
+        </Border>
+
+        <!-- Footer with Info -->
+        <VerticalStackLayout Grid.Row="2"
+                           Padding="20"
+                           Spacing="10">
+            <Label Text="Tilt your device to see the indicator in action"
+                   FontSize="14"
+                   TextColor="#B0B0B0"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+            <Label Text="Use the Settings tab to customize the appearance"
+                   FontSize="12"
+                   TextColor="#808080"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
     </Grid>
 
 </ContentPage>

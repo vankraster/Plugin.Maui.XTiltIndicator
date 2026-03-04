@@ -2,11 +2,259 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Plugin.Maui.XTiltIndicator.Sample.SecondPage"
-             Title="SecondPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="SecondPage!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:xctrls="clr-namespace:Plugin.Maui.XTiltIndicator;assembly=Plugin.Maui.XTiltIndicator"
+             Title="Settings">
+
+    <ScrollView>
+        <Grid Padding="0">
+            <!-- Gradient Background -->
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1a1a2e" Offset="0.0" />
+                    <GradientStop Color="#16213e" Offset="0.5" />
+                    <GradientStop Color="#0f3460" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Header -->
+                <VerticalStackLayout Spacing="8" Margin="0,20,0,0">
+                    <Label Text="Settings &amp; Demo"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Customize your tilt indicator appearance"
+                           FontSize="16"
+                           TextColor="#B0B0B0"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Live Preview Card -->
+                <Border BackgroundColor="#1e1e2f"
+                        StrokeThickness="0"
+                        Padding="15"
+                        HeightRequest="250">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="15" Opacity="0.5" />
+                    </Border.Shadow>
+
+                    <Grid>
+                        <xctrls:XPitchIndicator
+                            x:Name="PreviewIndicator"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"
+                            HorizontalPitch="Bars"
+                            VerticalPitch="Bars"
+                            PitchColor="#00d4ff"
+                            PitchZeroColor="#ff6b6b"
+                            ShowHorizontalPitchValue="True"/>
+                    </Grid>
+                </Border>
+
+                <!-- Display Mode Settings -->
+                <Border BackgroundColor="#1e1e2f"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="15" Opacity="0.5" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Display Mode"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <!-- Horizontal Pitch Mode -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Horizontal Pitch Mode"
+                                   FontSize="16"
+                                   TextColor="#B0B0B0"/>
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="Gauge"
+                                        x:Name="HorizontalGaugeButton"
+                                        Clicked="OnHorizontalGaugeClicked"
+                                        BackgroundColor="#00d4ff"
+                                        TextColor="Black"
+                                        CornerRadius="8"
+                                        Padding="20,10"
+                                        HorizontalOptions="FillAndExpand"/>
+                                <Button Text="Bars"
+                                        x:Name="HorizontalBarsButton"
+                                        Clicked="OnHorizontalBarsClicked"
+                                        BackgroundColor="#2d2d3a"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        Padding="20,10"
+                                        HorizontalOptions="FillAndExpand"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Vertical Pitch Mode -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Vertical Pitch Mode"
+                                   FontSize="16"
+                                   TextColor="#B0B0B0"/>
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="Gauge"
+                                        x:Name="VerticalGaugeButton"
+                                        Clicked="OnVerticalGaugeClicked"
+                                        BackgroundColor="#00d4ff"
+                                        TextColor="Black"
+                                        CornerRadius="8"
+                                        Padding="20,10"
+                                        HorizontalOptions="FillAndExpand"/>
+                                <Button Text="Bars"
+                                        x:Name="VerticalBarsButton"
+                                        Clicked="OnVerticalBarsClicked"
+                                        BackgroundColor="#2d2d3a"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        Padding="20,10"
+                                        HorizontalOptions="FillAndExpand"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Color Settings -->
+                <Border BackgroundColor="#1e1e2f"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="15" Opacity="0.5" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Color Presets"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Label Text="Pitch Indicator Color"
+                               FontSize="16"
+                               TextColor="#B0B0B0"/>
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Cyan"
+                                    Clicked="OnPitchColorCyanClicked"
+                                    BackgroundColor="#00d4ff"
+                                    TextColor="Black"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                            <Button Text="Lime"
+                                    Clicked="OnPitchColorLimeClicked"
+                                    BackgroundColor="#00ff00"
+                                    TextColor="Black"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                            <Button Text="Purple"
+                                    Clicked="OnPitchColorPurpleClicked"
+                                    BackgroundColor="#b19cd9"
+                                    TextColor="Black"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                        </HorizontalStackLayout>
+
+                        <Label Text="Zero Line Color"
+                               FontSize="16"
+                               TextColor="#B0B0B0"
+                               Margin="0,10,0,0"/>
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Red"
+                                    Clicked="OnZeroColorRedClicked"
+                                    BackgroundColor="#ff6b6b"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                            <Button Text="Orange"
+                                    Clicked="OnZeroColorOrangeClicked"
+                                    BackgroundColor="#ffa500"
+                                    TextColor="Black"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                            <Button Text="Yellow"
+                                    Clicked="OnZeroColorYellowClicked"
+                                    BackgroundColor="#ffff00"
+                                    TextColor="Black"
+                                    CornerRadius="8"
+                                    Padding="15,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Display Options -->
+                <Border BackgroundColor="#1e1e2f"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="15" Opacity="0.5" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Display Options"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <HorizontalStackLayout Spacing="15">
+                            <Label Text="Show Pitch Value"
+                                   FontSize="16"
+                                   TextColor="#B0B0B0"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="StartAndExpand"/>
+                            <Switch x:Name="ShowValueSwitch"
+                                    OnColor="#00d4ff"
+                                    ThumbColor="White"
+                                    IsToggled="True"
+                                    Toggled="OnShowValueToggled"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Info Section -->
+                <Border BackgroundColor="#252535"
+                        StrokeThickness="0"
+                        Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ℹ️ About"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label Text="The XTilt Indicator uses your device's accelerometer to display real-time tilt information. Try different display modes and colors to find your preferred style."
+                               FontSize="14"
+                               TextColor="#B0B0B0"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Bottom Spacing -->
+                <BoxView HeightRequest="20" Color="Transparent"/>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 </ContentPage>
