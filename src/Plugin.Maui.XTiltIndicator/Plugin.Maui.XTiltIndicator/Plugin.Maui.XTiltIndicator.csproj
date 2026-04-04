@@ -40,9 +40,9 @@
 		<!-- NuGet -->
 		<PackageId>Plugin.Maui.XTiltIndicator</PackageId>
 		<!-- Versions -->
-		<ApplicationDisplayVersion>1.0.1</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
-		<Version>1.0.1</Version>
+		<Version>1.1.0</Version>
 		<Product>Plugin.Maui.XTiltIndicator</Product>
 		<Authors>Radu Bogda Claudiu</Authors>
 		<Copyright>Copyright © Radu Bogdan Claudiu and contributors</Copyright>

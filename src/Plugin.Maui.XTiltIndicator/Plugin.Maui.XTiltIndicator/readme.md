@@ -4,7 +4,7 @@
 
 ---
 
-![Overlay Screenshot](https://raw.githubusercontent.com/vankraster/Plugin.Maui.XTiltIndicator/refs/heads/master/demos/images/v1.png)
+![Overlay Screenshot](https://raw.githubusercontent.com/vankraster/Plugin.Maui.XTiltIndicator/refs/heads/master/demos/images/v1_1.png)
 
 
 
@@ -25,7 +25,7 @@
 Install via NuGet:
 
 ```bash
-dotnet add package Plugin.Maui.XTiltIndicator --version 1.0.1
+dotnet add package Plugin.Maui.XTiltIndicator --version 1.1.0
 ```
 
 ---
