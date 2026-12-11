@@ -4,7 +4,7 @@
 
 ---
 
-![Overlay Screenshot](https://raw.githubusercontent.com/vankraster/Plugin.Maui.XTiltIndicator/refs/heads/master/demos/images/v1_1.png)
+![Overlay Screenshot](https://raw.githubusercontent.com/vankraster/Plugin.Maui.XTiltIndicator/refs/heads/master/demos/images/v2.png)
 
 
 
