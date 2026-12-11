@@ -1,6 +1,6 @@
 # Plugin.Maui.XTiltIndicator
 
-**XPitchIndicator** is a MAUI control for displaying the device's tilt (pitch) in both horizontal and vertical axes. It supports two display modes: **Gauge** (semi-circular arc with indicator) and **Bars** (horizontal/vertical bars). Ideal for flight simulators, technical instruments, HUDs, or any app that needs to visualize device orientation.
+**XPitchIndicator** is a MAUI control for displaying the device's tilt (pitch) in both horizontal and vertical axes. It supports two display modes: **Gauge** (semi-circular gauge / scrolling tape) and **Bars** (attitude-style bars), drawn in a clean, flat "precision instrument" style. Ideal for flight simulators, technical instruments, HUDs, or any app that needs to visualize device orientation.
 
 ---
 
@@ -8,12 +8,25 @@
 
 
 
+## What's new in 2.0
+
+- New modern, professional look: flat design with hairline neutral scales, a single accent color and no glow effects.
+- Neutral scale color that reads well on both light and dark backgrounds.
+- Clear **level** state: when the device is within 0.5° of level, the center hub fills in and the readouts get an accent outline (the gauge caption switches from `ROLL` to `LEVEL`).
+- Horizontal `Bars` mode redesigned as an attitude indicator: bar with center chevron, fixed level markers and a ±60° roll scale with a pointer.
+- Horizontal `Gauge` mode: 5°/10°/30° graduations, an active arc from zero to the current value, a tapered needle and a large numeric readout.
+- Vertical `Gauge` (tape) now shows the current value inside its readout window.
+- Vertical `Bars` simplified to slim lines with a pivot ring.
+- Numeric values no longer flicker between `-0.0` and `0.0` around zero.
+
+---
+
 ## Features
 
-- Supports **HorizontalPitch** and **VerticalPitch**.
-- Display modes: **Gauge** or **Bars**.
-- Customizable colors for the indicator and zero line.
-- Optional numeric display of pitch value.
+- Supports **HorizontalPitch** and **VerticalPitch**, configured independently.
+- Display modes: **Gauge**, **Bars** or **None** (hide that axis).
+- Customizable accent color and zero/level reference color.
+- Optional numeric display of the horizontal pitch value.
 - Smooth motion with easing (`lerp`) for natural transitions.
 - Built on **GraphicsView** for optimal performance.
 - Uses the device accelerometer to calculate pitch angles.
@@ -94,10 +107,10 @@ Content = grid;
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `PitchColor` | `Color` | `Lime` | Sets the color of the pitch indicator and major tick marks. Example: `Red`. |
-| `PitchZeroColor` | `Color` | `Red` | Sets the color of the zero line for horizontal and vertical scales. Example: `Lime`. |
-| `HorizontalPitch` | `TPitchType` | `Gauge` | Display mode for horizontal pitch. Options: `Gauge` (semi-circle) or `Bars`. |
-| `VerticalPitch` | `TPitchType` | `Gauge` | Display mode for vertical pitch. Options: `Gauge` or `Bars`. |
+| `PitchColor` | `Color` | `Lime` | Accent color for the moving parts (bars, needle, active arc, pointers) and the numeric values. Example: `#00d4ff`. |
+| `PitchZeroColor` | `Color` | `Red` | Color of the fixed zero/level reference markers on the horizontal and vertical scales. Example: `#ff6b6b`. |
+| `HorizontalPitch` | `TPitchType` | `Gauge` | Display mode for horizontal pitch. Options: `Gauge` (semi-circular gauge), `Bars` (attitude-style bar with roll scale) or `None`. |
+| `VerticalPitch` | `TPitchType` | `Gauge` | Display mode for vertical pitch. Options: `Gauge` (scrolling tape with readout), `Bars` (two side bars) or `None`. |
 | `ShowHorizontalPitchValue` | `bool` | `true` | Show the numeric horizontal pitch value (below the gauge hub, or as a badge under the bar in `Bars` mode). Set to `False` to hide. |
 
 ---
