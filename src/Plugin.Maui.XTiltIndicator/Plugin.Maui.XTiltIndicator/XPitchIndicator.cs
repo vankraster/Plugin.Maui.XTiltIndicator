@@ -139,7 +139,7 @@ namespace Plugin.Maui.XTiltIndicator
             base.OnPropertyChanged(propertyName);
 
             if (propertyName == nameof(VerticalPitch) || propertyName == nameof(HorizontalPitch) || propertyName == nameof(PitchColor)
-                 || propertyName == nameof(ShowHorizontalPitchValue))
+                 || propertyName == nameof(PitchZeroColor) || propertyName == nameof(ShowHorizontalPitchValue))
                 Invalidate();
         }
     }

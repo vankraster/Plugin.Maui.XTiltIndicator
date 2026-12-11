@@ -25,7 +25,7 @@
 Install via NuGet:
 
 ```bash
-dotnet add package Plugin.Maui.XTiltIndicator --version 1.1.0
+dotnet add package Plugin.Maui.XTiltIndicator --version 2.0.0
 ```
 
 ---
@@ -98,7 +98,7 @@ Content = grid;
 | `PitchZeroColor` | `Color` | `Red` | Sets the color of the zero line for horizontal and vertical scales. Example: `Lime`. |
 | `HorizontalPitch` | `TPitchType` | `Gauge` | Display mode for horizontal pitch. Options: `Gauge` (semi-circle) or `Bars`. |
 | `VerticalPitch` | `TPitchType` | `Gauge` | Display mode for vertical pitch. Options: `Gauge` or `Bars`. |
-| `ShowHorizontalPitchValue` | `bool` | `true` | Show numeric horizontal pitch value above the semicircular gauge. Set to `False` to hide. |
+| `ShowHorizontalPitchValue` | `bool` | `true` | Show the numeric horizontal pitch value (below the gauge hub, or as a badge under the bar in `Bars` mode). Set to `False` to hide. |
 
 ---
 
